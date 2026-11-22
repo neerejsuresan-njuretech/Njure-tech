@@ -25,6 +25,7 @@ import { InteractiveBackground3D } from '../components/3d/InteractiveBackground3
 import { TiltCard } from '../components/motion/TiltCard';
 import { CountUpNumber } from '../components/motion/CountUpNumber';
 import { ClientMarquee } from '../components/ClientMarquee';
+import { HolidayStarIcon, GeometricSnowflakeAccent, HollyEmblem } from '../components/FestiveDecor';
 
 export const HomePage: React.FC = () => {
   const [selectedCapabilityId, setSelectedCapabilityId] = useState<string>(SELECTED_CAPABILITIES[0].id);
@@ -43,16 +44,23 @@ export const HomePage: React.FC = () => {
     <div className="bg-slate-50">
       {/* 1. HERO SECTION */}
       <section className="bg-white border-b border-slate-200 py-16 lg:py-24 relative overflow-hidden" aria-labelledby="hero-heading">
-        <InteractiveBackground3D variant="light" density="normal" className="opacity-75" />
+        <InteractiveBackground3D variant="light" density="normal" className="opacity-70" />
+
+        {/* Subtle Festive Geometric Snowflake Backdrop Flourish */}
+        <div className="hidden lg:block absolute -right-12 top-1/2 -translate-y-1/2 text-[#C59B27]/15 pointer-events-none select-none z-0">
+          <GeometricSnowflakeAccent className="w-[420px] h-[420px]" />
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold uppercase tracking-wider mb-4">
-              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-              <span>Client-Budget BPO Operations · Zero Agency Cut</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide text-blue-700 mb-4">
+              <HollyEmblem className="w-4 h-4 shrink-0" />
+              <span>Season&apos;s Greetings · Holiday 2026 &amp; New Year 2027</span>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span className="text-emerald-800">Client-Budget BPO · Zero Agency Cut</span>
             </div>
 
-            <h1 id="hero-heading" className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-6">
+            <h1 id="hero-heading" className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-6 text-balance">
               Build your operations team around the budget you already have.
             </h1>
 
@@ -432,20 +440,26 @@ export const HomePage: React.FC = () => {
       {/* 6. CTA SECTION */}
       <section className="py-20 bg-slate-900 text-white relative overflow-hidden" aria-labelledby="cta-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700 rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="max-w-2xl space-y-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold">
-                Direct Consultation
-              </span>
-              <h2 id="cta-heading" className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Ready to scope an operations pod around your exact budget?
+          <div className="relative overflow-hidden bg-gradient-to-r from-[#0B1F1A] via-[#132E27] to-[#0B1F1A] border border-cyan-800/60 rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            {/* Subtle New Year Snowflake Corner Geometry */}
+            <div className="pointer-events-none select-none absolute -right-10 -top-10 text-cyan-400/10">
+              <GeometricSnowflakeAccent className="w-56 h-56" />
+            </div>
+
+            <div className="max-w-2xl space-y-2.5 relative z-10">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold">
+                <HolidayStarIcon className="w-3.5 h-3.5" />
+                <span>New Year 2027 Operations Kickoff</span>
+              </div>
+              <h2 id="cta-heading" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">
+                Step into <span className="font-festive italic text-cyan-400">2027</span> with an operations pod scoped to your exact budget.
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Connect directly with our operations team. We evaluate your ticket volumes, recommend staffing structures, and deploy within 7 business days with zero agency cut.
+                Connect directly with our operations team this holiday season. We evaluate your ticket volumes, ensure uninterrupted 24/7 festive coverage, and deploy within 7 business days with zero agency cut.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0 relative z-10">
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-900 bg-cyan-400 hover:bg-cyan-300 rounded-md transition-colors shadow-xs"
@@ -455,7 +469,7 @@ export const HomePage: React.FC = () => {
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-md transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-blue-700 hover:bg-blue-800 border border-blue-600/60 rounded-md transition-colors"
               >
                 <span>Explore All Services</span>
               </Link>

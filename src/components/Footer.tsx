@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Globe, Laptop, ShieldCheck, ExternalLink } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 import { Logo } from './Logo';
+import { HolidayStarIcon } from './FestiveDecor';
 
 export const Footer: React.FC = () => {
   return (
@@ -145,13 +146,18 @@ export const Footer: React.FC = () => {
 
         {/* Bottom copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
-          <div>
-            © {new Date().getFullYear()} {COMPANY_INFO.name}. A {COMPANY_INFO.parentGroup} Company.
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span>© {new Date().getFullYear()} {COMPANY_INFO.name}. A {COMPANY_INFO.parentGroup} Company.</span>
+            <span className="hidden sm:inline text-slate-600">·</span>
+            <span className="inline-flex items-center gap-1.5 text-cyan-400 font-medium">
+              <HolidayStarIcon className="w-3 h-3" />
+              <span>Season&apos;s Greetings &amp; Happy New Year 2027</span>
+            </span>
           </div>
           <div className="flex items-center gap-4">
             <span className="font-mono text-slate-400">{COMPANY_INFO.domain}</span>
             <span>·</span>
-            <span>100% Remote & Distributed</span>
+            <span>100% Remote &amp; Distributed</span>
             <span>·</span>
             <Link to="/security" className="hover:text-white transition-colors">
               Security by Design

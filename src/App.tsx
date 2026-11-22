@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -17,11 +17,17 @@ import { ContactPage } from './pages/ContactPage';
 import { SEOHead } from './components/SEOHead';
 import { ScrollToTop } from './components/ScrollToTop';
 import { LegacyHashRedirect } from './components/LegacyHashRedirect';
+import { FestiveSnowfall } from './components/FestiveSnowfall';
 
 export default function App() {
+  const [snowEnabled, setSnowEnabled] = useState(true);
+
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+      <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-700 selection:text-white">
+        {/* Subtle Winter Snowfall & New Year Starlight Overlay */}
+        <FestiveSnowfall enabled={snowEnabled} />
+
         {/* Dynamic SEO, Canonical & Schema.org JSON-LD Handler */}
         <SEOHead />
 
@@ -32,7 +38,7 @@ export default function App() {
         <LegacyHashRedirect />
 
         {/* Top Corporate Navbar */}
-        <Navbar />
+        <Navbar snowEnabled={snowEnabled} onToggleSnow={() => setSnowEnabled((prev) => !prev)} />
 
         {/* Main Content Area */}
         <main className="flex-grow">

@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowRight, Globe, Headphones, Search, ChevronDown, ShieldCheck, Database, ShoppingBag, PhoneCall } from 'lucide-react';
+import { Menu, X, ArrowRight, Globe, Search, ChevronDown, Snowflake } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 import { Logo } from './Logo';
 import { GlobalSearchModal } from './GlobalSearchModal';
+import { FestiveLightsStrip, HollyEmblem, HolidayStarIcon } from './FestiveDecor';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  snowEnabled?: boolean;
+  onToggleSnow?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ snowEnabled = true, onToggleSnow }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -69,30 +75,51 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-xs">
-        {/* Top corporate capability bar */}
-        <div className="bg-slate-900 text-slate-300 text-xs py-1.5 px-4 hidden md:block">
-          <div className="max-w-7xl mx-auto flex justify-between items-center">
-            <div className="flex items-center gap-3">
-              <span className="text-cyan-400 font-semibold">{COMPANY_INFO.parentGroup}</span>
-              <span className="text-slate-600">|</span>
-              <span className="flex items-center gap-1.5 text-slate-300">
-                <Headphones className="w-3.5 h-3.5 text-cyan-400" />
-                <span>100% Remote & Distributed BPO Operations</span>
+        {/* Holiday Greeting & Corporate Operations Bar */}
+        <div className="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-cyan-800/40">
+          <div className="max-w-7xl mx-auto flex justify-between items-center gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <HollyEmblem className="w-4 h-4 shrink-0" />
+              <span className="text-cyan-400 font-semibold truncate">
+                Season&apos;s Greetings &amp; Happy New Year 2027
+              </span>
+              <span className="hidden md:inline text-slate-500">·</span>
+              <span className="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+                <HolidayStarIcon className="w-3 h-3 text-cyan-400 shrink-0" />
+                <span>24/7 Uninterrupted Holiday Operations</span>
               </span>
             </div>
-            <div className="flex items-center gap-4 text-slate-400">
+
+            <div className="flex items-center gap-3 sm:gap-4 text-slate-300 shrink-0">
               <a 
                 href={`mailto:${COMPANY_INFO.inquiriesEmail}`}
-                className="hover:text-cyan-300 transition-colors flex items-center gap-1 text-[11px]"
+                className="hidden lg:flex hover:text-cyan-300 transition-colors items-center gap-1 text-[11px]"
               >
                 Inquiries: <span className="text-cyan-400 font-mono">{COMPANY_INFO.inquiriesEmail}</span>
               </a>
-              <span>·</span>
-              <span className="flex items-center gap-1 font-mono text-[11px] text-slate-300">
+              <span className="hidden lg:inline text-slate-600">·</span>
+              <span className="hidden xl:flex items-center gap-1 font-mono text-[11px] text-slate-300">
                 <Globe className="w-3 h-3 text-cyan-400" /> {COMPANY_INFO.domain}
               </span>
-              <span>·</span>
-              <span>24/7 Shift Coverage</span>
+              {onToggleSnow && (
+                <>
+                  <span className="hidden xl:inline text-slate-600">·</span>
+                  <button
+                    type="button"
+                    onClick={onToggleSnow}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-medium border transition-colors cursor-pointer ${
+                      snowEnabled
+                        ? 'bg-slate-800 border-cyan-800/70 text-cyan-300 hover:bg-slate-700'
+                        : 'bg-slate-950/60 border-slate-700 text-slate-400 hover:text-slate-200'
+                    }`}
+                    aria-pressed={snowEnabled}
+                    title={snowEnabled ? 'Pause snowfall animation' : 'Enable snowfall animation'}
+                  >
+                    <Snowflake className="w-3 h-3" />
+                    <span>{snowEnabled ? 'Snow On' : 'Snow Off'}</span>
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -333,6 +360,9 @@ export const Navbar: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* Delicate Festive String-Light Trim */}
+        <FestiveLightsStrip />
       </header>
 
       {/* Global Interactive Search Modal */}

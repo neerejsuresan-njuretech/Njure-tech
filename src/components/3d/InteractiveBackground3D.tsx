@@ -46,11 +46,11 @@ export const InteractiveBackground3D: React.FC<InteractiveBackground3DProps> = (
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
 
-    // Color definitions based on variant
+    // Festive Christmas & New Year palette based on variant
     const isDark = variant === 'dark';
-    const primaryColor = isDark ? 0x38bdf8 : 0x0284c7; // sky blue
-    const secondaryColor = isDark ? 0x00c2ff : 0x0369a1; // cyan / deeper blue
-    const lineColor = isDark ? 0x0ea5e9 : 0x38bdf8;
+    const primaryColor = isDark ? 0xf5c85b : 0x166534; // champagne gold on pine / evergreen on ivory
+    const secondaryColor = isDark ? 0x34d399 : 0xa61b29; // alpine emerald / holly crimson
+    const lineColor = isDark ? 0xd4af37 : 0xc59b27; // warm metallic gold lattice lines
 
     // 1. Interactive 3D Undulating Lattice Plane (Geometrical Mesh)
     const cols = density === 'high' ? 36 : density === 'low' ? 20 : 28;
@@ -156,11 +156,14 @@ export const InteractiveBackground3D: React.FC<InteractiveBackground3DProps> = (
 
     polyPositions.forEach((pos, i) => {
       const geo = polyGeos[i % polyGeos.length];
+      const festivePolyColors = isDark
+        ? [0xf5c85b, 0xe2e8f0, 0x34d399, 0xfde68a]
+        : [0xa61b29, 0xc59b27, 0x166534, 0xd4af37];
       const mat = new THREE.MeshBasicMaterial({
-        color: isDark ? 0x38bdf8 : 0x0284c7,
+        color: festivePolyColors[i % festivePolyColors.length],
         wireframe: true,
         transparent: true,
-        opacity: isDark ? 0.35 : 0.22,
+        opacity: isDark ? 0.38 : 0.24,
       });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set(...pos);
@@ -271,8 +274,8 @@ export const InteractiveBackground3D: React.FC<InteractiveBackground3DProps> = (
       <div
         className={`absolute inset-0 ${
           variant === 'light'
-            ? 'bg-gradient-to-b from-white/70 via-transparent to-white/95'
-            : 'bg-gradient-to-b from-slate-950/70 via-transparent to-slate-950/90'
+            ? 'bg-gradient-to-b from-white/75 via-transparent to-[#FAF8F4]/95'
+            : 'bg-gradient-to-b from-[#071511]/75 via-transparent to-[#0B1F1A]/92'
         }`}
       />
     </div>
