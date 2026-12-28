@@ -15,7 +15,7 @@ interface RouteMetadata {
 
 const ROUTE_METADATA: Record<string, RouteMetadata> = {
   '/': {
-    title: 'Njure Tech — Client-Budget BPO & Scaled Remote Operations',
+    title: 'BPO Services & Customer Support Outsourcing in India | Njure Tech',
     description: 'Client-budget-oriented BPO delivering omnichannel customer care, back-office data processing, and e-commerce support. 100% remote with zero agency cut.',
     path: '/',
     breadcrumbName: 'Home',

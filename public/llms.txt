@@ -51,3 +51,8 @@
 ## Inquiries & Proposals
 - URL: https://tech.njuregroup.in/contact
 - Inquiries Email: info@njuregroup.in
+
+## Software by Njure Tech
+- SCRIBBLE-IT (https://scribbleit.njuregroup.in): free, open-source (AGPL-3.0) IT service management software for incidents, service requests, changes, assets and access. Runs on the web, Windows, macOS and Linux.
+- Kadalas (https://kadalas.njuregroup.in): 30 free PDF and photo tools that work inside the browser, so files are never uploaded.
+- Kurukku (https://kurukku.njuregroup.in): free link shortener with custom names, QR codes and click counts.

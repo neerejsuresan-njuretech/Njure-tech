@@ -19,11 +19,12 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { LegacyHashRedirect } from './components/LegacyHashRedirect';
 import { FestiveSnowfall } from './components/FestiveSnowfall';
 
-export default function App() {
+/** Everything inside the router, so the build can also draw each page as plain HTML (scripts/prerender.tsx). */
+export function Site() {
   const [snowEnabled, setSnowEnabled] = useState(true);
 
   return (
-    <BrowserRouter>
+    <>
       <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-700 selection:text-white">
         {/* Subtle Winter Snowfall & New Year Starlight Overlay */}
         <FestiveSnowfall enabled={snowEnabled} />
@@ -81,6 +82,14 @@ export default function App() {
         {/* Corporate Footer */}
         <Footer />
       </div>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Site />
     </BrowserRouter>
   );
 }

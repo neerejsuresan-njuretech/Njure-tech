@@ -29,7 +29,7 @@ export interface RouteSEOData {
 export const ROUTE_REGISTRY: Record<string, RouteSEOData> = {
   '/': {
     path: '/',
-    title: 'Njure Tech — Client-Budget BPO & Scaled Remote Operations',
+    title: 'BPO Services & Customer Support Outsourcing in India | Njure Tech',
     description: 'Client-budget-oriented BPO delivering dedicated customer care, back-office data processing, and e-commerce support. 100% remote with zero agency cut.',
     h1: 'Build your operations team around the budget you already have.',
     kicker: 'Client-Budget BPO Operations · Zero Agency Cut',

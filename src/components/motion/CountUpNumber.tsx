@@ -17,7 +17,8 @@ export const CountUpNumber: React.FC<CountUpNumberProps> = ({
   decimals = 0,
   className = '',
 }) => {
-  const [displayValue, setDisplayValue] = useState(0);
+  // The plain HTML version of the page shows the real figure. In the browser it counts up from zero.
+  const [displayValue, setDisplayValue] = useState(typeof window === 'undefined' ? value : 0);
   const elementRef = useRef<HTMLSpanElement>(null);
   const hasAnimatedRef = useRef(false);
 

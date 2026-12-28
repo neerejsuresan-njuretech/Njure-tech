@@ -5,9 +5,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    // Relative base path ensures assets resolve correctly on GitHub Pages
-    // (whether deployed to a repository subpath https://<user>.github.io/<repo>/ or a custom domain)
-    base: process.env.BASE_PATH || './',
+    // The site lives at the top of its own domain. A relative path here breaks deeper pages such as /services/back-office.
+    base: process.env.BASE_PATH || '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
